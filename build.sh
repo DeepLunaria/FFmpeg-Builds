@@ -35,20 +35,22 @@ cat <<EOF >"$BUILD_SCRIPT"
     git clone --filter=blob:none --branch='$GIT_BRANCH' '$FFMPEG_REPO' ffmpeg
     cd ffmpeg
     ./configure --disable-everything \
-        --enable-protocol=file,pipe,data \
-        --enable-demuxer=m4a,mp3,flac,wav,ogg,matroska,mov,aac,mp4 \
-        --enable-decoder=alac,mp3,flac,vorbis,opus,aac,pcm_s16le \
-        --enable-muxer=pcm_s16le,opus \
-        --enable-encoder=pcm_s16le,opus \
-        --enable-parser=mp3,aac,flac,opus,vorbis,mov,mp4,m4a,matroska,wav \
-        --enable-filter=aformat,aresample,volume \
+        --disable-programs \
+        --disable-doc \
+        --enable-static \
+        --disable-shared \
+        --enable-openssl \
+        --enable-protocol=file,pipe,data,http,https,tls,tcp,crypto,hls \
+        --enable-demuxer=mov,mp3,flac,wav,ogg,matroska,aac,hls,mpegts \
+        --enable-decoder=alac,mp3,mp3float,flac,vorbis,opus,aac,aac_latm,pcm_s16le,pcm_s24le,pcm_f32le,pcm_u8 \
+        --enable-muxer=pcm_s16le,opus,ogg \
+        --enable-encoder=pcm_s16le,libopus \
+        --enable-parser=mp3,aac,aac_latm,flac,opus,vorbis,mpegaudio \
+        --enable-filter=aformat,aresample,volume,asetrate,atempo,equalizer,bass,treble \
         --enable-bsf=aac_adtstoasc,mp3decomp \
         --enable-libopus \
-        --prefix=/ffbuild/prefix --pkg-config-flags="--static" \$FFBUILD_TARGET_FLAGS \$FF_CONFIGURE \
-        --extra-cflags="\$FF_CFLAGS" --extra-cxxflags="\$FF_CXXFLAGS" \
-        --extra-ldflags="\$FF_LDFLAGS" --extra-ldexeflags="\$FF_LDEXEFLAGS" \
-        --cc="\$CC" --cxx="\$CXX" --ar="\$AR" --ranlib="\$RANLIB" --nm="\$NM" \
-        --extra-version="\$(date +%Y%m%d)"
+        --prefix=/ffbuild/prefix --pkg-config-flags="--static" $FFBUILD_TARGET_FLAGS $FF_CONFIGURE \
+        --extra-cflags="$FF_CFLAGS" --extra-cxxflags="$FF_CXXFLAGS"
     make -j\$(nproc) V=1
     make install install-doc
 EOF
