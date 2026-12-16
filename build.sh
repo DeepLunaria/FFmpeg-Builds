@@ -27,6 +27,18 @@ GIT_BRANCH="${GIT_BRANCH_OVERRIDE:-$GIT_BRANCH}"
 BUILD_SCRIPT="$(mktemp)"
 trap "rm -f -- '$BUILD_SCRIPT'" EXIT
 
+RPATH_LDEXEFLAGS=''
+if [[ $TARGET == linux* && $VARIANT == *shared* ]]; then
+    RPATH_LDEXEFLAGS=' -Wl,-rpath,\\\$\$ORIGIN/../lib'
+fi
+
+TLS_FLAGS="--enable-gnutls"
+if [[ "$TARGET" == win* ]]; then
+    TLS_FLAGS="--enable-schannel"
+else
+    TLS_FLAGS="--enable-openssl"
+fi
+
 cat <<EOF >"$BUILD_SCRIPT"
     set -xe
     cd /ffbuild
@@ -34,12 +46,12 @@ cat <<EOF >"$BUILD_SCRIPT"
 
     git clone --filter=blob:none --branch='$GIT_BRANCH' '$FFMPEG_REPO' ffmpeg
     cd ffmpeg
+
     ./configure --disable-everything \
-        --disable-programs \
-        --disable-doc \
-        --enable-static \
-        --disable-shared \
-        --enable-openssl \
+        --disable-gpl \
+        --disable-nonfree \
+        --enable-version3 \
+        $TLS_FLAGS \
         --enable-protocol=file,pipe,data,http,https,tls,tcp,crypto,hls \
         --enable-demuxer=mov,mp3,flac,wav,ogg,matroska,aac,hls,mpegts \
         --enable-decoder=alac,mp3,mp3float,flac,vorbis,opus,aac,aac_latm,pcm_s16le,pcm_s24le,pcm_f32le,pcm_u8 \
@@ -49,10 +61,11 @@ cat <<EOF >"$BUILD_SCRIPT"
         --enable-filter=aformat,aresample,volume,asetrate,atempo,equalizer,bass,treble \
         --enable-bsf=aac_adtstoasc,mp3decomp \
         --enable-libopus \
-        --prefix=/ffbuild/prefix --pkg-config-flags="--static" $FFBUILD_TARGET_FLAGS $FF_CONFIGURE \
-        --extra-cflags="$FF_CFLAGS" --extra-cxxflags="$FF_CXXFLAGS"
+        --prefix=/ffbuild/prefix --pkg-config-flags="--static" \$FFBUILD_TARGET_FLAGS \$FF_CONFIGURE \
+        --extra-cflags="\$FF_CFLAGS" --extra-cxxflags="\$FF_CXXFLAGS" \
+        --extra-ldflags="\$FF_LDFLAGS" --extra-ldexeflags="\$FF_LDEXEFLAGS$RPATH_LDEXEFLAGS" --extra-libs="\$FF_LIBS"
     make -j\$(nproc) V=1
-    make install install-doc
+    make install
 EOF
 
 [[ -t 1 ]] && TTY_ARG="-t" || TTY_ARG=""
@@ -62,6 +75,7 @@ docker run --rm -i $TTY_ARG "${UIDARGS[@]}" -v "$PWD/ffbuild":/ffbuild -v "$BUIL
 if [[ -n "$FFBUILD_OUTPUT_DIR" ]]; then
     mkdir -p "$FFBUILD_OUTPUT_DIR"
     package_variant ffbuild/prefix "$FFBUILD_OUTPUT_DIR"
+    [[ -n "$LICENSE_FILE" ]] && cp "ffbuild/ffmpeg/$LICENSE_FILE" "$FFBUILD_OUTPUT_DIR/LICENSE.txt"
     rm -rf ffbuild
     exit 0
 fi
@@ -81,7 +95,7 @@ if [[ "${TARGET}" == win* ]]; then
     docker run --rm -i $TTY_ARG "${UIDARGS[@]}" -v "${ARTIFACTS_PATH}":/out -v "${PWD}/${BUILD_NAME}":"/${BUILD_NAME}" -w / "$IMAGE" zip -9 -r "/out/${OUTPUT_FNAME}" "$BUILD_NAME"
 else
     OUTPUT_FNAME="${BUILD_NAME}.tar.xz"
-    docker run --rm -i $TTY_ARG "${UIDARGS[@]}" -v "${ARTIFACTS_PATH}":/out -v "${PWD}/${BUILD_NAME}":"/${BUILD_NAME}" -w / "$IMAGE" tar cJf "/out/${OUTPUT_FNAME}" "$BUILD_NAME"
+    docker run --rm -i $TTY_ARG "${UIDARGS[@]}" -v "${ARTIFACTS_PATH}":/out -v "${PWD}/${BUILD_NAME}":"/${BUILD_NAME}" -w / "$IMAGE" tar --sort=name -I "xz -T1 --lzma2=dict=256MiB" -cf "/out/${OUTPUT_FNAME}" "$BUILD_NAME"
 fi
 cd -
 

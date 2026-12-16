@@ -1,5 +1,6 @@
-ARG GH_REPO=ghcr.io/fwgs/ffmpeg-builds
-FROM $GH_REPO/base:latest
+ARG GH_REPO=ghcr.io/ffmpeg-builds/ffmpeg-builds
+ARG BASE_TAG_SUFFIX=
+FROM $GH_REPO/base:latest${BASE_TAG_SUFFIX}
 
 RUN --mount=src=ct-ng-config,dst=/.config \
     git clone --filter=blob:none https://github.com/crosstool-ng/crosstool-ng.git /ct-ng && cd /ct-ng && \
@@ -13,7 +14,7 @@ RUN --mount=src=ct-ng-config,dst=/.config \
 
 # Prepare "cross" environment to heavily favour static builds
 RUN \
-    find /opt/ct-ng -type l \
+    find /opt/ct-ng \( -type l \
         -and -name '*.so' \
         -and -not -ipath '*plugin*' \
         -and -not -name 'libdl.*' \
@@ -22,15 +23,17 @@ RUN \
         -and -not -name 'libmvec.*' \
         -and -not -name 'librt.*' \
         -and -not -name 'libpthread.*' \
-        -delete && \
-    find /opt/ct-ng \
+        -and -not -name 'libresolv.*' \
+        \) -delete && \
+    find /opt/ct-ng \( \
         -name 'libdl.a' \
         -or -name 'libc.a' \
         -or -name 'libm.a' \
         -or -name 'libmvec.a' \
         -or -name 'librt.a' \
         -or -name 'libpthread.a' \
-        -delete && \
+        -or -name 'libresolv.a' \
+        \) -delete && \
     mkdir /opt/ffbuild
 
 ENV FFBUILD_TOOLCHAIN=i686-ffbuild-linux-gnu \
@@ -52,6 +55,8 @@ ENV PATH="/opt/ct-ng/bin:${PATH}" \
     FFBUILD_TARGET_FLAGS="--pkg-config=pkg-config --cross-prefix=${FFBUILD_TOOLCHAIN}- --arch=i686 --target-os=linux" \
     FFBUILD_CROSS_PREFIX="${FFBUILD_TOOLCHAIN}-" \
     FFBUILD_PREFIX=/opt/ffbuild \
+    FFBUILD_DESTDIR=/opt/ffdest \
+    FFBUILD_DESTPREFIX=/opt/ffdest/opt/ffbuild \
     FFBUILD_CMAKE_TOOLCHAIN=/toolchain.cmake \
     PKG_CONFIG=pkg-config \
     PKG_CONFIG_LIBDIR=/opt/ffbuild/lib/pkgconfig:/opt/ffbuild/share/pkgconfig \
