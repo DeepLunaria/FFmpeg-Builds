@@ -14,7 +14,7 @@ if ! [[ -f "variants/${TARGET}-${VARIANT}.sh" ]]; then
     exit -1
 fi
 
-LICENSE_FILE="COPYING.LGPLv2.1"
+LICENSE_FILE="COPYING.LGPLv3"
 
 ADDINS=()
 ADDINS_STR=""
@@ -30,7 +30,7 @@ while [[ "$#" -gt 0 ]]; do
     shift
 done
 
-REPO="${GITHUB_REPOSITORY:-btbn/ffmpeg-builds}"
+REPO="${GITHUB_REPOSITORY:-ffmpeg-builds/ffmpeg-builds}"
 REPO="${REPO,,}"
 REGISTRY="${REGISTRY_OVERRIDE:-ghcr.io}"
 BASE_IMAGE="${REGISTRY}/${REPO}/base:latest"
@@ -39,6 +39,9 @@ IMAGE="${REGISTRY}/${REPO}/${TARGET}-${VARIANT}${ADDINS_STR:+-}${ADDINS_STR}:lat
 
 ffbuild_ffver() {
     case "$ADDINS_STR" in
+    *4.3*)
+        echo 403
+        ;;
     *4.4*)
         echo 404
         ;;
@@ -60,12 +63,28 @@ ffbuild_ffver() {
     *7.1*)
         echo 701
         ;;
+    *8.0*)
+        echo 800
+        ;;
+    *8.1*)
+        echo 801
+        ;;
+    *9.0*)
+        echo 900
+        ;;
+    *9.1*)
+        echo 901
+        ;;
     *)
         echo 99999999
         ;;
     esac
 }
 
+
+ffbuild_depends() {
+    echo base
+}
 
 ffbuild_dockerstage() {
     if [[ -n "$SELFCACHE" ]]; then
@@ -76,7 +95,7 @@ ffbuild_dockerstage() {
 }
 
 ffbuild_dockerlayer() {
-    to_df "COPY --link --from=${SELFLAYER} \$FFBUILD_PREFIX/. \$FFBUILD_PREFIX"
+    to_df "COPY --link --from=${SELFLAYER} \$FFBUILD_DESTPREFIX/. \$FFBUILD_PREFIX"
 }
 
 ffbuild_dockerfinal() {
