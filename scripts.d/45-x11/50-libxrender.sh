@@ -4,6 +4,7 @@ SCRIPT_REPO="https://gitlab.freedesktop.org/xorg/lib/libxrender.git"
 SCRIPT_COMMIT="3aff9046bc91b31cc3dd6974876c29bc309a250a"
 
 ffbuild_enabled() {
+    [[ $TARGET == linux32 ]] && return -1
     [[ $TARGET != linux* ]] && return -1
     return 0
 }

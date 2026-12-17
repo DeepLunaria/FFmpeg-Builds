@@ -4,6 +4,7 @@ SCRIPT_REPO="https://github.com/KhronosGroup/SPIRV-Cross.git"
 SCRIPT_COMMIT="57e4efcc84112abcd426dc5ec248b5339bee04f2"
 
 ffbuild_enabled() {
+    [[ $TARGET == linux32 ]] && return -1
     (( $(ffbuild_ffver) > 404 )) || return -1
     return 0
 }

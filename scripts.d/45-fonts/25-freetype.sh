@@ -4,6 +4,7 @@ SCRIPT_REPO="https://gitlab.freedesktop.org/freetype/freetype.git"
 SCRIPT_COMMIT="dbb00e529e69a2be629a9ef98498e4f9b188aab1"
 
 ffbuild_enabled() {
+    [[ $TARGET == linux32 ]] && return -1
     return 0
 }
 

@@ -4,6 +4,7 @@ SCRIPT_REPO="https://code.videolan.org/videolan/dav1d.git"
 SCRIPT_COMMIT="6c7bee685677fd997a431302be4fea8ea4017606"
 
 ffbuild_enabled() {
+    [[ $TARGET == linux32 ]] && return -1
     (( $(ffbuild_ffver) >= 404 )) || return -1
     return 0
 }

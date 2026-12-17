@@ -4,6 +4,7 @@ SCRIPT_REPO="https://chromium.googlesource.com/webm/libwebp"
 SCRIPT_COMMIT="67b8354c37d21f36d6d5cdd027ca0bcf94d3243d"
 
 ffbuild_enabled() {
+    [[ $TARGET == linux32 ]] && return -1
     return 0
 }
 

@@ -4,6 +4,7 @@ SCRIPT_REPO="https://github.com/Multicorewareinc/x265.git"
 SCRIPT_COMMIT="217c4f9b88a06513afb7ea44d55b832d6618f80c"
 
 ffbuild_enabled() {
+    [[ $TARGET == linux32 ]] && return -1
     [[ $VARIANT == lgpl* ]] && return -1
     return 0
 }

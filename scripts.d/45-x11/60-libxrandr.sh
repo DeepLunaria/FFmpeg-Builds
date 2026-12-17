@@ -4,6 +4,7 @@ SCRIPT_REPO="https://gitlab.freedesktop.org/xorg/lib/libxrandr.git"
 SCRIPT_COMMIT="cc7082d2af97458dbb6d7e4bbda7b8884030e05f"
 
 ffbuild_enabled() {
+    [[ $TARGET == linux32 ]] && return -1
     [[ $TARGET != linux* ]] && return -1
     return 0
 }

@@ -9,6 +9,7 @@ ffbuild_depends() {
 }
 
 ffbuild_enabled() {
+    [[ $TARGET == linux32 ]] && return -1
     [[ $TARGET != linux* ]] && return -1
     return 0
 }

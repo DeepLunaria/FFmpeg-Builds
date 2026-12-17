@@ -4,6 +4,7 @@ SCRIPT_REPO="https://gitlab.freedesktop.org/xorg/lib/libxext.git"
 SCRIPT_COMMIT="4770cdff013c036ba4f043b2c895d1b0bfeb0973"
 
 ffbuild_enabled() {
+    [[ $TARGET == linux32 ]] && return -1
     [[ $TARGET != linux* ]] && return -1
     return 0
 }

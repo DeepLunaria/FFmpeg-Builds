@@ -4,6 +4,7 @@ SCRIPT_REPO="https://gitlab.freedesktop.org/xorg/proto/xcbproto.git"
 SCRIPT_COMMIT="dea37a7033abfdef3376dc9ad5e8756e9fee959b"
 
 ffbuild_enabled() {
+    [[ $TARGET == linux32 ]] && return -1
     [[ $TARGET != linux* ]] && return -1
     return 0
 }

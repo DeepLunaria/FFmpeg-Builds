@@ -4,6 +4,7 @@ SCRIPT_REPO="https://github.com/google/shaderc.git"
 SCRIPT_COMMIT="05814952134d09f8b54ae925afe578fc341cf6c1"
 
 ffbuild_enabled() {
+    [[ $TARGET == linux32 ]] && return -1
     (( $(ffbuild_ffver) > 404 )) || return -1
     return 0
 }
