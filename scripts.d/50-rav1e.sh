@@ -5,6 +5,8 @@ SCRIPT_COMMIT="31435de9d76fddd38f6dcc31d4014574cebb2092"
 
 ffbuild_enabled() {
     [[ $TARGET == win32 ]] && return -1
+    [[ $TARGET == linux32 ]] && return -1
+    [[ $TARGET == winarm64 ]] && return -1
     return 0
 }
 

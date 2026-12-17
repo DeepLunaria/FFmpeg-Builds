@@ -34,6 +34,11 @@ ffbuild_dockerbuild() {
             OS=mingw_nt
             ARCH=aarch64
         )
+    elif [[ $TARGET == linux32 ]]; then
+        myconf+=(
+            OS=linux
+            ARCH=i686
+        )
     elif [[ $TARGET == linux64 ]]; then
         myconf+=(
             OS=linux

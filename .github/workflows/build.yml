@@ -290,8 +290,8 @@ jobs:
       fail-fast: false
       matrix:
         runner: [ubuntu-latest]
-        target: [win32, win64, winarm64, linux64, linuxarm64]
-        variant: [lgpl, lgpl-shared]
+        target: [win32, win64, winarm64, linux32, linux64, linuxarm64]
+        variant: [lgpl]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -393,8 +393,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [win32, win64, winarm64, linux64, linuxarm64]
-        variant: [lgpl, lgpl-shared]
+        target: [win32, win64, winarm64, linux32, linux64, linuxarm64]
+        variant: [lgpl]
     steps:
       - name: Checkout
         uses: actions/checkout@v7

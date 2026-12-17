@@ -34,7 +34,18 @@ ffbuild_dockerbuild() {
         -Denable_docs=false
     )
 
-    if [[ $TARGET == linux64 ]]; then
+    if [[ $TARGET == linux32 ]]; then
+        myconf+=(
+            --cross-file=/cross.meson
+            --default-library=shared
+            --sysconfdir="/etc"
+            -Ddriverdir="/usr/lib/i386-linux-gnu/dri"
+            -Ddisable_drm=false
+            -Dwith_x11=yes
+            -Dwith_glx=no
+            -Dwith_wayland=no
+        )
+    elif [[ $TARGET == linux64 ]]; then
         myconf+=(
             --cross-file=/cross.meson
             --default-library=shared

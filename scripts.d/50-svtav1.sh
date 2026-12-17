@@ -5,6 +5,7 @@ SCRIPT_COMMIT="5fdf6b2f373bd96256bb6b45f892077b1b4431d9"
 
 ffbuild_enabled() {
     [[ $TARGET == win32 ]] && return -1
+    [[ $TARGET == linux32 ]] && return -1
     (( $(ffbuild_ffver) > 700 )) || return -1
     return 0
 }
