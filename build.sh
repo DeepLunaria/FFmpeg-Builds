@@ -59,9 +59,6 @@ cat <<EOF >"$BUILD_SCRIPT"
         --disable-gpl \
         --disable-nonfree \
         --enable-version3 \
-        --disable-programs \
-        --disable-doc \
-        --disable-autodetect \
         --disable-vaapi \
         --disable-vdpau \
         --disable-d3d11va \
@@ -70,13 +67,6 @@ cat <<EOF >"$BUILD_SCRIPT"
         --disable-audiotoolbox \
         --disable-avdevice \
         --disable-swscale \
-        --disable-postproc \
-        --enable-avcodec \
-        --enable-avformat \
-        --enable-avutil \
-        --enable-swresample \
-        --enable-avfilter \
-        --enable-network \
         $TLS_FLAGS \
         --enable-protocol=file,pipe,data,http,https,tls,tcp,crypto,hls \
         --enable-demuxer=mov,mp3,flac,wav,ogg,matroska,aac,hls,mpegts \
