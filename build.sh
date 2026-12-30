@@ -59,6 +59,24 @@ cat <<EOF >"$BUILD_SCRIPT"
         --disable-gpl \
         --disable-nonfree \
         --enable-version3 \
+        --disable-programs \
+        --disable-doc \
+        --disable-autodetect \
+        --disable-vaapi \
+        --disable-vdpau \
+        --disable-d3d11va \
+        --disable-dxva2 \
+        --disable-videotoolbox \
+        --disable-audiotoolbox \
+        --disable-avdevice \
+        --disable-swscale \
+        --disable-postproc \
+        --enable-avcodec \
+        --enable-avformat \
+        --enable-avutil \
+        --enable-swresample \
+        --enable-avfilter \
+        --enable-network \
         $TLS_FLAGS \
         --enable-protocol=file,pipe,data,http,https,tls,tcp,crypto,hls \
         --enable-demuxer=mov,mp3,flac,wav,ogg,matroska,aac,hls,mpegts \
@@ -69,9 +87,10 @@ cat <<EOF >"$BUILD_SCRIPT"
         --enable-filter=aformat,aresample,volume,asetrate,atempo,equalizer,bass,treble \
         --enable-bsf=aac_adtstoasc,mp3decomp \
         --enable-libopus \
-        --prefix=/ffbuild/prefix --pkg-config-flags="--static" \$FFBUILD_TARGET_FLAGS \$FF_CONFIGURE \
-        --extra-cflags="\$FF_CFLAGS" --extra-cxxflags="\$FF_CXXFLAGS" \
-        --extra-ldflags="\$FF_LDFLAGS" --extra-ldexeflags="\$FF_LDEXEFLAGS$RPATH_LDEXEFLAGS" --extra-libs="\$FF_LIBS"
+        --prefix=/ffbuild/prefix --pkg-config-flags="--static" $FFBUILD_TARGET_FLAGS $FF_CONFIGURE \
+        --extra-cflags="$FF_CFLAGS" --extra-cxxflags="$FF_CXXFLAGS" \
+        --extra-ldflags="$FF_LDFLAGS" --extra-ldexeflags="$FF_LDEXEFLAGS$RPATH_LDEXEFLAGS" --extra-libs="$FF_LIBS"
+
     make -j\$(nproc) V=1
     make install
     $STATIC_COPY_CMD
