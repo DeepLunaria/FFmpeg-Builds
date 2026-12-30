@@ -67,7 +67,6 @@ cat <<EOF >"$BUILD_SCRIPT"
         --disable-audiotoolbox \
         --disable-avdevice \
         --disable-swscale \
-        --disable-postproc \
         --enable-avcodec \
         --enable-avformat \
         --enable-avutil \
