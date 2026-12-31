@@ -59,12 +59,6 @@ cat <<EOF >"$BUILD_SCRIPT"
         --disable-gpl \
         --disable-nonfree \
         --enable-version3 \
-        --disable-vaapi \
-        --disable-vdpau \
-        --disable-d3d11va \
-        --disable-dxva2 \
-        --disable-videotoolbox \
-        --disable-audiotoolbox \
         --disable-avdevice \
         --disable-swscale \
         --enable-avcodec \
@@ -84,6 +78,15 @@ cat <<EOF >"$BUILD_SCRIPT"
         --enable-bsf=aac_adtstoasc,mp3decomp \
         --enable-libopus \
         --prefix=/ffbuild/prefix --pkg-config-flags="--static" \$FFBUILD_TARGET_FLAGS \$FF_CONFIGURE \
+        --disable-autodetect \
+        --disable-hwaccels \
+        --disable-vaapi \
+        --disable-vdpau \
+        --disable-d3d11va \
+        --disable-dxva2 \
+        --disable-videotoolbox \
+        --disable-audiotoolbox \
+        --disable-vulkan \
         --extra-cflags="\$FF_CFLAGS" --extra-cxxflags="\$FF_CXXFLAGS" \
         --extra-ldflags="\$FF_LDFLAGS" --extra-ldexeflags="\$FF_LDEXEFLAGS$RPATH_LDEXEFLAGS" --extra-libs="\$FF_LIBS"
 
